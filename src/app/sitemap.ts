@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/book', priority: 0.9 },
     { path: '/our-story', priority: 0.7 },
     { path: '/blog', priority: 0.7 },
+    { path: '/vlog', priority: 0.7 },
     { path: '/privacy', priority: 0.3 },
     { path: '/terms', priority: 0.3 },
   ].map((r) => ({
@@ -27,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes,
     ...posts.map((p) => ({
-      url: `${siteUrl}/blog/${p.slug}`,
+      url: `${siteUrl}/${p.kind === 'vlog' ? 'vlog' : 'blog'}/${p.slug}`,
       lastModified: new Date(p.updated_at),
       changeFrequency: 'yearly' as const,
       priority: 0.6,

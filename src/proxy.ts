@@ -1,7 +1,13 @@
 import type { NextRequest } from 'next/server';
 import { updateSession } from '@/lib/supabase/middleware';
 
-export async function middleware(request: NextRequest) {
+/**
+ * Next 16 renamed the middleware convention to proxy. Same role: refresh the
+ * auth cookie and bounce logged-out visitors away from /admin. Still only a
+ * convenience redirect; requireStaff() in the layout and in every server
+ * action is the actual authorisation check.
+ */
+export async function proxy(request: NextRequest) {
   return updateSession(request);
 }
 

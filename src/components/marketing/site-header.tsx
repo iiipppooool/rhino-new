@@ -11,6 +11,7 @@ const nav = [
   { href: '/schools', label: 'Schools & youth' },
   { href: '/boxing', label: 'VR boxing' },
   { href: '/our-story', label: 'Our story' },
+  { href: '/vlog', label: 'Vlog' },
   { href: '/blog', label: 'Journal' },
 ];
 

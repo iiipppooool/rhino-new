@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { requireStaff } from '@/lib/auth';
 import { createClient } from '@/lib/supabase/server';
 import { postSchema, slugify } from '@/lib/schemas';
+import { parseVideoUrl } from '@/lib/video';
 
 export type PostState = {
   status: 'idle' | 'saved' | 'error';
@@ -15,7 +16,9 @@ export type PostState = {
 /** Re-renders the public pages a post affects, so changes appear without a redeploy. */
 function revalidatePublic(slug: string) {
   revalidatePath('/blog');
+  revalidatePath('/vlog');
   revalidatePath(`/blog/${slug}`);
+  revalidatePath(`/vlog/${slug}`);
   revalidatePath('/feed.xml');
   revalidatePath('/sitemap.xml');
 }
@@ -32,6 +35,9 @@ function readForm(formData: FormData) {
 
   const title = String(formData.get('title') ?? '');
   return {
+    kind: (formData.get('kind') === 'vlog' ? 'vlog' : 'article') as 'article' | 'vlog',
+    video_url: String(formData.get('video_url') ?? '').trim(),
+    video_seconds: String(formData.get('video_seconds') ?? '').trim(),
     title,
     slug: String(formData.get('slug') ?? '').trim() || slugify(title),
     excerpt: String(formData.get('excerpt') ?? ''),
@@ -47,7 +53,19 @@ export async function savePost(_prev: PostState, formData: FormData): Promise<Po
   // a POST endpoint and can be invoked without ever rendering the page.
   const staff = await requireStaff();
 
-  const parsed = postSchema.safeParse(readForm(formData));
+  const form = readForm(formData);
+
+  // A vlog's video link must be a provider and id we recognise, so an
+  // arbitrary URL can never reach an iframe src on the public site.
+  if (form.kind === 'vlog' && form.video_url && !parseVideoUrl(form.video_url)) {
+    return {
+      status: 'error',
+      message: 'Check the highlighted fields.',
+      fieldErrors: { video_url: 'Use a YouTube or Vimeo link, for example https://youtu.be/xxxxxxxxxxx' },
+    };
+  }
+
+  const parsed = postSchema.safeParse(form);
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
@@ -61,6 +79,9 @@ export async function savePost(_prev: PostState, formData: FormData): Promise<Po
   const isPublishing = parsed.data.status === 'published';
 
   const payload = {
+    kind: parsed.data.kind,
+    video_url: parsed.data.kind === 'vlog' ? (parsed.data.video_url || null) : null,
+    video_seconds: parsed.data.kind === 'vlog' ? (parsed.data.video_seconds ?? null) : null,
     title: parsed.data.title,
     slug: parsed.data.slug,
     excerpt: parsed.data.excerpt || null,

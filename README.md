@@ -49,7 +49,9 @@ so it is impossible to miss. They all live in one file: `src/config/site.ts`.
   survive 256 pixels; see `BRAND.md`. Ask whoever drew it for a simplified
   small-size glyph. Everything 32px and up is fine.
 - **Photography.** See `PHOTOS.md`. Five temporary stock images, five slots with
-  no photo at all.
+  no photo at all. Unfilled slots render as a quiet branded frame reading
+  "Photo coming soon", not as a broken image, so the site is presentable before
+  the photos exist. `/admin/settings` still lists every one.
 - **Testimonials and numbers.** There are none. The blocks where they would go
   are marked "Add real testimonial" and "Add real number". Do not fill them with
   anything that is not real.
@@ -235,6 +237,39 @@ The two scripts are served by the Vercel platform at `/_vercel/insights/...`
 and do not exist when running locally. A local Lighthouse run therefore reports
 a console 404 and scores best practices 96 rather than 100. On a deployment it
 loads normally.
+
+### Vlogs
+
+A post is an article or a vlog; both live on the `posts` table, because a vlog
+shares everything an article has and differs only by carrying a video. The
+admin editor switches between them and a vlog requires a video link, enforced
+by Zod, by `parseVideoUrl` and by a database CHECK.
+
+Only YouTube and Vimeo are accepted, and only when the URL resolves to a
+recognised provider and id. An arbitrary URL can never reach an iframe `src`.
+
+**Videos are click-to-load.** A normal embed contacts YouTube on page load,
+sending the visitor's IP and setting cookies before anyone has consented to
+anything, which would quietly defeat the consent banner. Instead the poster is
+the post's own cover image from our storage, and the iframe is inserted only
+when the visitor presses play. The button says what pressing it will do.
+Keep that behaviour if you touch `src/components/vlog/video-embed.tsx`.
+
+Articles live at `/blog/<slug>` and vlogs at `/vlog/<slug>`. Slugs are unique
+across both, so a post reached under the wrong section redirects to its real
+home rather than being served at two URLs. Vlogs emit `VideoObject` structured
+data, articles `BlogPosting`. Both appear in the RSS feed and the sitemap at
+their correct path.
+
+### Admin sign-in
+
+Email and password, or **Continue with Google**. To enable Google: Supabase
+dashboard, Authentication, Providers, Google; add your client ID and secret,
+and add `https://vrhino.org/admin/auth/callback` to the allowed redirect URLs.
+
+Google is authentication only. Authorisation is still the `profiles` row: the
+callback checks it and signs the session straight back out if the account has
+no profile, so signing in with Google cannot by itself grant admin access.
 
 ### Legal pages
 

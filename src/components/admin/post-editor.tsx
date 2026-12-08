@@ -8,6 +8,7 @@ import LinkExt from '@tiptap/extension-link';
 import { savePost, type PostState } from '@/app/admin/(dashboard)/posts/actions';
 import { slugify } from '@/lib/schemas';
 import { createClient } from '@/lib/supabase/client';
+import { parseVideoUrl } from '@/lib/video';
 import { Button } from '@/components/ui/button';
 
 const field =
@@ -15,6 +16,9 @@ const field =
 
 export type EditablePost = {
   id: string;
+  kind: 'article' | 'vlog';
+  video_url: string | null;
+  video_seconds: number | null;
   title: string;
   slug: string;
   excerpt: string | null;
@@ -32,7 +36,10 @@ export function PostEditor({ post }: { post?: EditablePost }) {
   // hand, at which point the override takes over. No effect needed.
   const [slugOverride, setSlugOverride] = useState<string | null>(post?.slug ?? null);
   const slug = slugOverride ?? slugify(title);
+  const [kind, setKind] = useState<'article' | 'vlog'>(post?.kind ?? 'article');
+  const [videoUrl, setVideoUrl] = useState(post?.video_url ?? '');
   const [cover, setCover] = useState(post?.cover_image_url ?? '');
+  const parsedVideo = parseVideoUrl(videoUrl);
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const bodyRef = useRef<HTMLInputElement>(null);
@@ -120,6 +127,83 @@ export function PostEditor({ post }: { post?: EditablePost }) {
           >
             {state.message}
           </p>
+        )}
+
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium">Type</legend>
+          <div className="flex gap-2">
+            {([
+              ['article', 'Article', 'Written post for the journal'],
+              ['vlog', 'Vlog', 'A video, shown on the vlog page'],
+            ] as const).map(([value, label, hint]) => (
+              <label
+                key={value}
+                className={`flex-1 cursor-pointer rounded-lg border px-4 py-3 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+                  kind === value ? 'border-accent bg-accent/10' : 'border-line bg-surface hover:border-blue/60'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="kind"
+                  value={value}
+                  checked={kind === value}
+                  onChange={() => setKind(value)}
+                  className="sr-only"
+                />
+                <span className={`block text-sm font-semibold ${kind === value ? 'text-accent' : 'text-ink'}`}>{label}</span>
+                <span className="mt-0.5 block text-xs text-muted">{hint}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        {kind === 'vlog' && (
+          <div className="space-y-4 rounded-lg border border-line bg-surface p-4">
+            <div>
+              <label htmlFor="video_url" className="mb-1.5 block text-sm font-medium">
+                Video link
+              </label>
+              <input
+                id="video_url"
+                name="video_url"
+                value={videoUrl}
+                onChange={(e) => setVideoUrl(e.target.value)}
+                placeholder="https://youtu.be/xxxxxxxxxxx"
+                className={cls('video_url')}
+                aria-invalid={!!err.video_url}
+              />
+              <p className="mt-1.5 text-xs text-muted">
+                YouTube or Vimeo.{' '}
+                {videoUrl.trim() && (
+                  parsedVideo
+                    ? <span className="text-blue-light">Recognised: {parsedVideo.provider} {parsedVideo.id}</span>
+                    : <span className="text-accent">Not a recognised link yet.</span>
+                )}
+              </p>
+              {err.video_url && <p role="alert" className="mt-1.5 text-sm text-accent">{err.video_url}</p>}
+            </div>
+
+            <div>
+              <label htmlFor="video_seconds" className="mb-1.5 block text-sm font-medium">
+                Length in seconds <span className="font-normal text-muted">(optional)</span>
+              </label>
+              <input
+                id="video_seconds"
+                name="video_seconds"
+                type="number"
+                min={1}
+                defaultValue={post?.video_seconds ?? ''}
+                placeholder="180"
+                className={`${cls('video_seconds')} max-w-40`}
+              />
+              <p className="mt-1.5 text-xs text-muted">Shown on the card, for example 3:00.</p>
+            </div>
+
+            <p className="rounded border-l-2 border-blue/60 bg-base px-3 py-2 text-xs leading-relaxed text-muted">
+              Upload a cover image below. It is used as the play poster, so nothing is requested
+              from {parsedVideo?.provider ?? 'the video host'} until a visitor presses play.
+            </p>
+          </div>
         )}
 
         <div>

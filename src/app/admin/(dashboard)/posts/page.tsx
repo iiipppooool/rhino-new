@@ -14,7 +14,7 @@ export default async function PostsPage() {
   const supabase = await createClient();
   const { data: posts, error } = await supabase
     .from('posts')
-    .select('id, title, slug, status, published_at, updated_at')
+    .select('id, kind, title, slug, status, published_at, updated_at')
     .order('updated_at', { ascending: false });
 
   return (
@@ -61,7 +61,16 @@ export default async function PostsPage() {
                     <Link href={`/admin/posts/${p.id}`} className="font-medium text-ink hover:text-accent">
                       {p.title}
                     </Link>
-                    <span className="mt-0.5 block font-mono text-xs text-muted">/{p.slug}</span>
+                    <span className="mt-0.5 flex items-center gap-2">
+                      <span className={`rounded px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider ${
+                        p.kind === 'vlog' ? 'bg-blue/15 text-blue-light' : 'bg-surface-2 text-muted'
+                      }`}>
+                        {p.kind === 'vlog' ? 'Vlog' : 'Article'}
+                      </span>
+                      <span className="font-mono text-xs text-muted">
+                        /{p.kind === 'vlog' ? 'vlog' : 'blog'}/{p.slug}
+                      </span>
+                    </span>
                   </th>
                   <td className="px-5 py-4">
                     <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
@@ -82,7 +91,7 @@ export default async function PostsPage() {
                       </Link>
                       {p.status === 'published' && (
                         <>
-                          <Link href={`/blog/${p.slug}`} target="_blank" className="text-muted underline underline-offset-4 hover:text-ink">
+                          <Link href={`/${p.kind === 'vlog' ? 'vlog' : 'blog'}/${p.slug}`} target="_blank" className="text-muted underline underline-offset-4 hover:text-ink">
                             View
                           </Link>
                           <form action={unpublishPost}>

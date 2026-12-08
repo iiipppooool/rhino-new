@@ -20,6 +20,7 @@ const columns = [
     heading: 'Company',
     links: [
       { href: '/our-story', label: 'Our story' },
+      { href: '/vlog', label: 'Vlog' },
       { href: '/blog', label: 'Journal' },
       { href: '/book', label: 'Book or enquire' },
       { href: '/privacy', label: 'Privacy policy' },

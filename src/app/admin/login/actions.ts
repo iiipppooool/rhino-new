@@ -58,6 +58,40 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
   redirect(target);
 }
 
+/**
+ * Google sign-in for staff.
+ *
+ * Authentication only. Authorisation is still the profiles row: the callback
+ * route checks it and signs the session out again if the Google account has
+ * no profile, so signing in with Google cannot by itself grant admin access.
+ */
+export async function signInWithGoogle(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  if (!isSupabaseConfigured) {
+    return { error: 'Supabase is not configured on this deployment.' };
+  }
+
+  const next = formData.get('next');
+  const safeNext =
+    typeof next === 'string' && /^\/admin(\/|$)/.test(next) && !next.startsWith('/admin/login')
+      ? next
+      : '/admin/posts';
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${siteUrl}/admin/auth/callback?next=${encodeURIComponent(safeNext)}`,
+      queryParams: { prompt: 'select_account' },
+    },
+  });
+
+  if (error || !data.url) {
+    return { error: 'Could not start Google sign-in. Use your email and password instead.' };
+  }
+
+  redirect(data.url);
+}
+
 export async function requestPasswordReset(_prev: AuthState, formData: FormData): Promise<AuthState> {
   if (!isSupabaseConfigured) return { error: 'Supabase is not configured on this deployment.' };
 

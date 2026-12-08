@@ -8,11 +8,11 @@ const esc = (s: string) =>
    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
 export async function GET() {
-  const { posts } = await getPublishedPosts({ page: 1 });
+  const { posts } = await getPublishedPosts({ page: 1, perPage: 20 });
 
   const items = posts
     .map((p) => {
-      const url = `${siteUrl}/blog/${p.slug}`;
+      const url = `${siteUrl}/${p.kind === 'vlog' ? 'vlog' : 'blog'}/${p.slug}`;
       const description = p.excerpt?.trim() || '';
       return `    <item>
       <title>${esc(p.title)}</title>
@@ -30,7 +30,7 @@ export async function GET() {
   <channel>
     <title>VRhino Journal</title>
     <link>${esc(siteUrl)}/blog</link>
-    <description>Notes from VRhino on VR boxing, events and youth programmes.</description>
+    <description>Writing and video from VRhino on VR boxing, events and youth programmes.</description>
     <language>en-GB</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${esc(siteUrl)}/feed.xml" rel="self" type="application/rss+xml" />

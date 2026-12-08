@@ -20,8 +20,15 @@ export function Todo({ value, className = '' }: { value: string; className?: str
 }
 
 /**
- * A slot where no suitable photo was found. Deliberately styled as a visible
- * gap with its sourcing brief, rather than filled with an unrelated stock image.
+ * A slot where no suitable photo was found.
+ *
+ * Deliberately NOT filled with an unrelated stock image. Earlier versions
+ * rendered amber hatching, which read as a broken page to a visitor. This
+ * reads as a considered empty frame instead: the brand mark, quiet geometry
+ * and nothing that pretends to be a photograph.
+ *
+ * It still carries data-replace="true", and /admin/settings and PHOTOS.md
+ * still list every unfilled slot, so nothing is lost by making it calm.
  */
 export function PhotoPlaceholder({
   brief,
@@ -37,13 +44,26 @@ export function PhotoPlaceholder({
       data-replace="true"
       data-photo-missing="true"
       role="img"
-      aria-label={`Photo needed: ${brief}`}
-      className={`${ratio} flex w-full flex-col justify-end gap-2 border border-dashed border-flag/40 bg-[repeating-linear-gradient(135deg,transparent,transparent_10px,rgba(255,176,32,0.06)_10px,rgba(255,176,32,0.06)_20px)] p-5 ${className}`}
+      aria-label={`Photograph coming soon: ${brief}`}
+      title={brief}
+      className={`${ratio} relative w-full overflow-hidden rounded-[inherit] border border-line bg-surface ${className}`}
     >
-      <span className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-flag">
-        Photo needed
-      </span>
-      <span className="text-sm leading-snug text-muted">{brief}</span>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_35%,rgba(59,130,246,0.12),transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(var(--color-ink)_1px,transparent_1px),linear-gradient(90deg,var(--color-ink)_1px,transparent_1px)] [background-size:28px_28px]"
+      />
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8 fill-muted/50">
+          <path d="M4 21 C4 11.5 9.5 4 19.5 2.5 C17 7 15.5 11 15.5 15.5 L15.5 21 Z" />
+        </svg>
+        <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted/80">
+          Photo coming soon
+        </span>
+      </div>
     </div>
   );
 }

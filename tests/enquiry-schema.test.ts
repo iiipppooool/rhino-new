@@ -108,8 +108,23 @@ test('slugify produces url-safe slugs', () => {
   assert.equal(slugify('Café résumé'), 'cafe-resume');
 });
 
+const basePost = { title: 'A post', body: {}, status: 'draft', tags: [], kind: 'article' };
+
 test('post slug rejects uppercase and spaces', () => {
-  const base = { title: 'A post', body: {}, status: 'draft', tags: [] };
-  assert.equal(postSchema.safeParse({ ...base, slug: 'Valid Slug' }).success, false);
-  assert.equal(postSchema.safeParse({ ...base, slug: 'valid-slug' }).success, true);
+  assert.equal(postSchema.safeParse({ ...basePost, slug: 'Valid Slug' }).success, false);
+  assert.equal(postSchema.safeParse({ ...basePost, slug: 'valid-slug' }).success, true);
+});
+
+test('a vlog is rejected without a video link', () => {
+  const vlog = { ...basePost, kind: 'vlog', slug: 'a-vlog' };
+  assert.equal(postSchema.safeParse(vlog).success, false);
+  assert.equal(postSchema.safeParse({ ...vlog, video_url: '  ' }).success, false);
+  assert.equal(
+    postSchema.safeParse({ ...vlog, video_url: 'https://youtu.be/dQw4w9WgXcQ' }).success,
+    true,
+  );
+});
+
+test('an article does not need a video link', () => {
+  assert.equal(postSchema.safeParse({ ...basePost, slug: 'an-article' }).success, true);
 });

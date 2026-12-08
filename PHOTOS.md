@@ -19,8 +19,17 @@ Nothing else changes. The slot sizes are in `src/lib/photos.ts`.
 
 ## Currently placeholders, nothing shipped
 
-These render as hatched "Photo needed" blocks on the live site. No suitable
-stock photo was found, so none was used.
+These render as a quiet branded frame reading "Photo coming soon". No suitable
+stock photo was found, so none was used: a search that turned up primary-school
+classrooms, a library and an office was not going to produce an honest
+illustration of a VR boxing workshop.
+
+The founder portraits will never be filled with stock. A photograph of a
+stranger presented as one of the founders is a lie, not a placeholder.
+
+**The vlog is now the better route.** A thirty second clip of a real session
+gives you a video and a cover photograph at once, and beats any stock image
+on this page.
 
 - **Schools** — school sports hall or youth club, teenagers taking part, a supervising adult in frame
 - **Coaching** — coach working one to one with a young boxer, pads or shadow work

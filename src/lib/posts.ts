@@ -6,8 +6,13 @@ import StarterKit from '@tiptap/starter-kit';
 import Image from '@tiptap/extension-image';
 import Link from '@tiptap/extension-link';
 
+export type PostKind = 'article' | 'vlog';
+
 export type PostRow = {
   id: string;
+  kind: PostKind;
+  video_url: string | null;
+  video_seconds: number | null;
   title: string;
   slug: string;
   excerpt: string | null;
@@ -28,7 +33,13 @@ export type PostWithAuthor = PostRow & {
 export const POSTS_PER_PAGE = 9;
 
 const LIST_COLUMNS =
-  'id, title, slug, excerpt, cover_image_url, tags, status, published_at, created_at';
+  'id, kind, video_url, video_seconds, title, slug, excerpt, cover_image_url, tags, status, published_at, created_at';
+
+export type PostCard = Pick<
+  PostRow,
+  'id' | 'kind' | 'video_url' | 'video_seconds' | 'title' | 'slug' | 'excerpt'
+  | 'cover_image_url' | 'tags' | 'status' | 'published_at' | 'created_at'
+>;
 
 /**
  * Published posts, for the public blog.
@@ -38,12 +49,15 @@ const LIST_COLUMNS =
  * `status = 'published'` filter below is a second belt: if the policy were ever
  * loosened by mistake, drafts still would not appear here.
  */
-export async function getPublishedPosts(opts: { page?: number; tag?: string } = {}) {
+export async function getPublishedPosts(
+  opts: { page?: number; tag?: string; kind?: PostKind; perPage?: number } = {},
+) {
   const supabase = createAnonClient();
   if (!supabase) return { posts: [], total: 0, configured: false };
 
   const page = Math.max(1, opts.page ?? 1);
-  const from = (page - 1) * POSTS_PER_PAGE;
+  const perPage = opts.perPage ?? POSTS_PER_PAGE;
+  const from = (page - 1) * perPage;
 
   let query = supabase
     .from('posts')
@@ -51,20 +65,17 @@ export async function getPublishedPosts(opts: { page?: number; tag?: string } = 
     .eq('status', 'published')
     .lte('published_at', new Date().toISOString())
     .order('published_at', { ascending: false })
-    .range(from, from + POSTS_PER_PAGE - 1);
+    .range(from, from + perPage - 1);
 
   if (opts.tag) query = query.contains('tags', [opts.tag]);
+  if (opts.kind) query = query.eq('kind', opts.kind);
 
   const { data, count, error } = await query;
   if (error) {
     console.error('[posts] list failed:', error.message);
     return { posts: [], total: 0, configured: true };
   }
-  return {
-    posts: (data ?? []) as Pick<PostRow, 'id' | 'title' | 'slug' | 'excerpt' | 'cover_image_url' | 'tags' | 'status' | 'published_at' | 'created_at'>[],
-    total: count ?? 0,
-    configured: true,
-  };
+  return { posts: (data ?? []) as PostCard[], total: count ?? 0, configured: true };
 }
 
 export async function getPublishedPost(slug: string): Promise<PostWithAuthor | null> {
@@ -86,29 +97,35 @@ export async function getPublishedPost(slug: string): Promise<PostWithAuthor | n
   return (data as PostWithAuthor) ?? null;
 }
 
-export async function getAllTags(): Promise<string[]> {
+export async function getAllTags(kind?: PostKind): Promise<string[]> {
   const supabase = createAnonClient();
   if (!supabase) return [];
-  const { data } = await supabase
+  let q = supabase
     .from('posts')
     .select('tags')
     .eq('status', 'published')
     .lte('published_at', new Date().toISOString());
+  if (kind) q = q.eq('kind', kind);
+  const { data } = await q;
 
   const set = new Set<string>();
   for (const row of data ?? []) for (const t of (row.tags ?? []) as string[]) set.add(t);
   return [...set].sort((a, b) => a.localeCompare(b));
 }
 
-export async function getPublishedSlugs(): Promise<{ slug: string; updated_at: string }[]> {
+export async function getPublishedSlugs(
+  kind?: PostKind,
+): Promise<{ slug: string; updated_at: string; kind: PostKind }[]> {
   const supabase = createAnonClient();
   if (!supabase) return [];
-  const { data } = await supabase
+  let q = supabase
     .from('posts')
-    .select('slug, updated_at')
+    .select('slug, updated_at, kind')
     .eq('status', 'published')
     .lte('published_at', new Date().toISOString());
-  return (data ?? []) as { slug: string; updated_at: string }[];
+  if (kind) q = q.eq('kind', kind);
+  const { data } = await q;
+  return (data ?? []) as { slug: string; updated_at: string; kind: PostKind }[];
 }
 
 const EXTENSIONS = [

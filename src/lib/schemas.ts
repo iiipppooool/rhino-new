@@ -86,6 +86,11 @@ export const slugSchema = z
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Lower case letters, numbers and hyphens only.');
 
 export const postSchema = z.object({
+  kind: z.enum(['article', 'vlog']),
+  video_url: z.string().trim().optional().or(z.literal('')),
+  video_seconds: z
+    .union([z.coerce.number().int().min(1).max(86_400), z.literal('').transform(() => undefined)])
+    .optional(),
   title: z.string().trim().min(3, 'Give the post a title.').max(200),
   slug: slugSchema,
   excerpt: z.string().trim().max(400).optional().or(z.literal('')),
@@ -93,7 +98,10 @@ export const postSchema = z.object({
   tags: z.array(z.string().trim().min(1).max(40)).max(8).default([]),
   body: z.unknown(),
   status: z.enum(['draft', 'published']),
-});
+}).refine(
+  (v) => v.kind !== 'vlog' || Boolean(v.video_url && v.video_url.trim()),
+  { message: 'A vlog needs a video link.', path: ['video_url'] },
+);
 
 export type PostInput = z.input<typeof postSchema>;
 
