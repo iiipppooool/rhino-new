@@ -238,6 +238,32 @@ and do not exist when running locally. A local Lighthouse run therefore reports
 a console 404 and scores best practices 96 rather than 100. On a deployment it
 loads normally.
 
+### Age guidance is a draft, not a confirmed fact
+
+`site.ageGuidance` says "13 and over". **Claude drafted that at VRhino's
+request; nobody at VRhino has confirmed it.** 13 is defensible because it is
+the age range the programmes are built around and most consumer headsets set
+their minimum at 12 or 13, but that second point could not be verified from a
+primary source in this session.
+
+Check it against the stated minimum age for the headset model you actually
+use, which is the binding constraint and differs between models, and against
+your risk assessment and your insurer's terms once you have cover. Then change
+the value, or confirm it and delete this note.
+
+### The in-development page
+
+`/in-development` carries the VR courtroom. It is deliberately not in the main
+navigation: it is linked from the footer, so it is findable without competing
+with the things you can actually book. The page states that nothing on it is
+bookable, gives no launch date and no price, and includes a section listing
+what has not been worked out. Keep that section. A page that only lists the
+good parts reads as marketing; the open questions are what make it credible to
+a head teacher.
+
+"VR courtroom (in development)" is an option on the enquiry form, so interest
+is counted rather than lost in free text.
+
 ### Vlogs
 
 A post is an article or a vlog; both live on the `posts` table, because a vlog

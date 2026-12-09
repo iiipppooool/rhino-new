@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/boxing', priority: 0.9 },
     { path: '/book', priority: 0.9 },
     { path: '/our-story', priority: 0.7 },
+    { path: '/in-development', priority: 0.5 },
     { path: '/blog', priority: 0.7 },
     { path: '/vlog', priority: 0.7 },
     { path: '/privacy', priority: 0.3 },

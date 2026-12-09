@@ -1,13 +1,12 @@
 import { Reveal } from '@/components/ui/motion';
-import { site, isTodo } from '@/config/site';
-import { Todo } from '@/components/ui/placeholder';
+import { site } from '@/config/site';
 
 export function SafetyStrip() {
   const points = [
     { title: 'No contact', body: 'Nobody gets hit. Beginners learn technique without taking a punch.' },
     { title: 'Always supervised', body: 'A VRhino facilitator runs every session and watches the play space.' },
     { title: 'Kit cleaned between users', body: 'Headsets and controllers are wiped down after every turn.' },
-    { title: 'Age guidance', body: null as string | null },
+    { title: `Age guidance: ${site.ageGuidance}`, body: site.ageGuidanceNote },
   ];
 
   return (
@@ -23,9 +22,7 @@ export function SafetyStrip() {
                 <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                 <div>
                   <h3 className="font-display text-base">{p.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                    {p.body ?? (isTodo(site.ageGuidance) ? <Todo value={site.ageGuidance} /> : site.ageGuidance)}
-                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.body}</p>
                 </div>
               </div>
             </Reveal>

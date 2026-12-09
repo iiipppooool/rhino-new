@@ -14,6 +14,7 @@ const columns = [
       { href: '/schools', label: 'Schools & youth' },
       { href: '/boxing#gyms', label: 'For boxing gyms' },
       { href: '/schools#swim', label: 'Swim familiarisation' },
+      { href: '/in-development', label: 'In development' },
     ],
   },
   {
@@ -87,7 +88,9 @@ export function SiteFooter() {
 
         <div className="mt-14 border-t border-line pt-8 text-xs leading-relaxed text-muted">
           <p>
-            {site.legalName} is a private limited company {site.jurisdiction.toLowerCase()}, company number {site.companyNumber}.
+            {/* Not lowercased: England and Wales are proper nouns. */}
+            {site.legalName} is a private limited company registered in England and Wales,
+            company number {site.companyNumber}.
             Registered office: {site.registeredOffice}.
           </p>
           <p className="mt-3">

@@ -63,8 +63,26 @@ export const site = {
 
   replyWithinWorkingDays: '1',
 
-  /** Still outstanding. Renders as an amber chip on the home page safety strip. */
-  ageGuidance: TODO('confirmed age guidance'),
+  /**
+   * AGE GUIDANCE: drafted by Claude at VRhino's request, NOT confirmed by VRhino.
+   *
+   * 13 is chosen because it is the age range the programmes are built around,
+   * and because most consumer headsets set their minimum at 12 or 13. It is a
+   * defensible starting point, not a verified fact about your kit.
+   *
+   * Confirm it against two things before launch:
+   *   1. the stated minimum age for the headset model you actually use, which
+   *      is the binding constraint and differs between models;
+   *   2. your own risk assessment and, once you have cover, your insurer's
+   *      terms, which often set their own minimum.
+   *
+   * If your headset says 12, or your insurer says 14, change it here.
+   */
+  ageGuidance: '13 and over',
+
+  /** The longer form, shown on the home page safety strip. */
+  ageGuidanceNote:
+    'Younger children can take part at private events where a parent or carer is there and happy for them to. Tell us the ages on the enquiry form and we will say what works.',
 
   sessionDuration: '75 minutes',
 

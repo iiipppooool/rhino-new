@@ -1,7 +1,10 @@
 import { z } from 'zod';
 
 export const ENQUIRY_TYPES = ['prebook', 'service', 'general'] as const;
-export const SERVICES = ['Party', 'Corporate', 'School or youth', 'Gym', 'Swim'] as const;
+export const SERVICES = [
+  'Party', 'Corporate', 'School or youth', 'Gym', 'Swim',
+  'VR courtroom (in development)',
+] as const;
 
 const trimmed = (max: number) => z.string().trim().max(max);
 const optionalText = (max: number) =>
