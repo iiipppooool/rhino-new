@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { submitEnquiry, type EnquiryState } from '@/app/(site)/book/actions';
 import { SERVICES } from '@/lib/schemas';
 import { Button } from '@/components/ui/button';
-import { site, isTodo } from '@/config/site';
+import { site, isTodo, workingDaysUnit } from '@/config/site';
 import { Todo } from '@/components/ui/placeholder';
 
 declare global {
@@ -94,7 +94,7 @@ export function EnquiryForm({ turnstileSiteKey }: { turnstileSiteKey: string }) 
         <p className="measure mt-3 text-muted">
           We will reply within{' '}
           {isTodo(site.replyWithinWorkingDays) ? <Todo value={site.replyWithinWorkingDays} /> : site.replyWithinWorkingDays}{' '}
-          working days. Check your inbox for a confirmation that we received this.
+          {workingDaysUnit(site.replyWithinWorkingDays)}. Check your inbox for a confirmation that we received this.
         </p>
         {showBookingFields && (
           <p className="measure mt-4 border-l-2 border-accent pl-4 text-sm text-ink">

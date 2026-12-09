@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PageHero } from '@/components/marketing/page-hero';
 import { LegalDoc, ContactLine, SeeAlso, Undecided, type LegalSection } from '@/components/marketing/legal-doc';
 import { Todo } from '@/components/ui/placeholder';
-import { site, isTodo, todoHint } from '@/config/site';
+import { site, isTodo, todoHint, workingDaysUnit } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Terms and conditions',
@@ -347,19 +347,21 @@ export default function TermsPage() {
         </>
       ),
     },
-    {
-      id: 'insurance',
-      heading: 'Insurance',
-      body: (
-        <p>
-          We hold {isTodo(site.legal.insurance)
-            ? <Todo value={site.legal.insurance} />
-            : <strong>{site.legal.insurance}</strong>}. We will provide a certificate on request.
-          Your venue remains responsible for its own insurance and for the condition of its
-          premises.
-        </p>
-      ),
-    },
+    // The insurance section is omitted entirely when no cover is held. Saying
+    // nothing is honest; a clause promising cover that does not exist is not.
+    ...(site.legal.insurance
+      ? [{
+          id: 'insurance',
+          heading: 'Insurance',
+          body: (
+            <p>
+              We hold <strong>{site.legal.insurance}</strong>. We will provide a certificate on
+              request. Your venue remains responsible for its own insurance and for the condition
+              of its premises.
+            </p>
+          ),
+        }]
+      : []),
     {
       id: 'force-majeure',
       heading: 'Events outside our control',
@@ -406,7 +408,7 @@ export default function TermsPage() {
           {isTodo(site.replyWithinWorkingDays)
             ? <Todo value={site.replyWithinWorkingDays} />
             : <strong>{site.replyWithinWorkingDays}</strong>}{' '}
-          working days with how we intend to put it right. We would much rather fix a problem than
+          {workingDaysUnit(site.replyWithinWorkingDays)} with how we intend to put it right. We would much rather fix a problem than
           argue about it.
         </p>
       ),

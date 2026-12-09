@@ -6,7 +6,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { checkRateLimit, clientIp } from '@/lib/rate-limit';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { sendEnquiryNotification, sendEnquiryAcknowledgement } from '@/lib/email';
-import { site, isTodo } from '@/config/site';
+import { site, isTodo, workingDaysUnit } from '@/config/site';
 import { isSupabaseConfigured } from '@/lib/env';
 
 export type EnquiryState = {
@@ -118,9 +118,10 @@ export async function submitEnquiry(
 
   // 6. Email. The enquiry is already saved, so a mail failure must not be
   // reported to the visitor as a failed submission.
+  // Passed to the emails as a complete phrase, so "1 working day" reads right.
   const replyWithin = isTodo(site.replyWithinWorkingDays)
-    ? 'a few'
-    : site.replyWithinWorkingDays;
+    ? 'a few working days'
+    : `${site.replyWithinWorkingDays} ${workingDaysUnit(site.replyWithinWorkingDays)}`;
 
   await Promise.allSettled([
     sendEnquiryNotification(data, inserted.id),

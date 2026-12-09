@@ -88,7 +88,7 @@ export async function sendEnquiryAcknowledgement(
       subject: isBooking ? 'We have got your request' : 'We have got your message',
       html: `<div style="font-family:system-ui,sans-serif;max-width:560px;line-height:1.6">
         <p>Hi ${esc(e.name.split(' ')[0] ?? e.name)},</p>
-        <p>Thanks for getting in touch with VRhino. We have got your ${isBooking ? 'request' : 'message'} and we will reply within ${esc(replyWithin)} working days.</p>
+        <p>Thanks for getting in touch with VRhino. We have got your ${isBooking ? 'request' : 'message'} and we will reply within ${esc(replyWithin)}.</p>
         ${isBooking ? `<p style="padding:12px 16px;background:#FFF4E5;border-left:3px solid #FF5A1F;margin:18px 0"><strong>This is a request, not a confirmed booking.</strong> Nothing is held in the diary until we write back and confirm the date with you.</p>` : ''}
         <p>What you sent us:</p>
         <blockquote style="margin:0;padding:0 0 0 14px;border-left:2px solid #ddd;color:#555;white-space:pre-wrap">${esc(e.message)}</blockquote>

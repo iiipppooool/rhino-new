@@ -5,8 +5,7 @@ import { CtaBand } from '@/components/marketing/cta-band';
 import { Photo } from '@/components/ui/photo';
 import { Wipe, Reveal } from '@/components/ui/motion';
 import { Button } from '@/components/ui/button';
-import { Todo } from '@/components/ui/placeholder';
-import { site, isTodo, TODO } from '@/config/site';
+import { site } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Parties, corporate and community events',
@@ -47,9 +46,9 @@ export default function EventsPage() {
 
       <Specs
         rows={[
-          { label: 'Group size', value: TODO('confirm min and max group size') },
+          { label: 'Group size', value: site.sessions.eventsGroupSize },
           { label: 'Duration', value: site.sessionDuration },
-          { label: 'Space needed', value: TODO('confirm floor area, e.g. 3m x 3m per headset') },
+          { label: 'Space needed', value: site.sessions.spacePerHeadset },
           { label: 'Age guidance', value: site.ageGuidance },
         ]}
       />
@@ -73,10 +72,10 @@ export default function EventsPage() {
         items={[
           { q: 'How much does it cost?', a: 'It depends on group size, how long you want us there and where you are. Send an enquiry and we will give you a quote.' },
           { q: 'What do we need to provide?', a: 'A clear floor area, a standard plug socket and somewhere to set up. No ceiling height tricks, no special flooring.' },
-          { q: 'Do you travel?', a: <>We are based in London and we bring the kit to you. Tell us your postcode on the form and we will confirm whether we can reach you{isTodo(site.phone) ? '' : ', or call us'}.</> },
+          { q: 'Do you travel?', a: <>We are based in London and we bring the kit to you. Tell us your postcode on the form and we will confirm whether we can reach you{site.phone ? ', or call us' : ''}.</> },
           { q: 'Is it safe for people who have never used VR?', a: 'Yes. Every session starts with a briefing, the facilitator watches the play space, and nobody makes contact with anyone else.' },
-          { q: 'Can people wear glasses?', a: <>Most headsets take glasses. If someone in your group is unsure, mention it on the form{isTodo(site.email) ? ' ' : ` or email ${site.email} `}and we will check.</> },
-          { q: 'Is booking a date confirmed straight away?', a: <>No. The form sends a request. We come back to you within <Todo value={site.replyWithinWorkingDays} /> working days to confirm whether we can do it.</> },
+          { q: 'Can people wear glasses?', a: <>Most headsets take glasses. If someone in your group is unsure, mention it on the form or email {site.email} and we will check.</> },
+          { q: 'Is booking a date confirmed straight away?', a: <>No. The form sends a request. We come back to you within {site.replyWithinWorkingDays} working day{site.replyWithinWorkingDays === '1' ? '' : 's'} to confirm whether we can do it.</> },
         ]}
       />
 

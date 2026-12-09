@@ -1,9 +1,13 @@
 /**
  * Single source of truth for every fact that appears on the site.
  *
- * Anything marked TODO is a fact Claude was NOT given and deliberately did not
- * invent. Each one renders on the page as a visible amber placeholder chip so
- * it cannot ship unnoticed. Replace the value and the chip disappears.
+ * Three states, and the difference matters:
+ *   a value   the fact, rendered normally
+ *   null      deliberately not used; the site omits it entirely, no gap left
+ *   TODO(...) not supplied yet; renders as a visible amber chip so it cannot
+ *             ship unnoticed
+ *
+ * Answers supplied by VRhino on 9 December 2026.
  */
 
 export const TODO = (hint: string) => `TODO:${hint}` as const;
@@ -28,21 +32,54 @@ export const site = {
 
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://vrhino.org',
 
-  // --- Facts not supplied in the brief -------------------------------------
-  email: TODO('contact email'),
-  phone: TODO('phone, or set to null to remove'),
+  /**
+   * NOTE: a gmail.com address cannot be used as the FROM address for the
+   * site's automated email. Gmail's DMARC policy makes other senders fail,
+   * so FROM_EMAIL must be on vrhino.org once the domain is verified in
+   * Resend. This address is fine as the one shown to visitors.
+   */
+  email: 'info.vrhino@gmail.com',
+
+  /**
+   * Not used. Omitted from the site rather than left blank.
+   * Typed as string | null so the guards that hide them stay meaningful:
+   * `as const` would otherwise narrow these to the literal null and make the
+   * "if we have one, show it" branches unreachable.
+   */
+  phone: null as string | null,
   social: {
-    instagram: TODO('Instagram URL, or null to remove'),
-    tiktok: TODO('TikTok URL, or null to remove'),
+    instagram: null as string | null,
+    tiktok: null as string | null,
   },
+
+  /**
+   * The founders chose not to be named yet. With no names the story still
+   * reads as two brothers; nothing renders a gap.
+   */
   founders: [
-    { name: TODO('founder 1 name'), role: 'Co-founder' },
-    { name: TODO('founder 2 name'), role: 'Co-founder' },
+    { name: null as string | null, role: 'Co-founder' },
+    { name: null as string | null, role: 'Co-founder' },
   ],
-  replyWithinWorkingDays: TODO('number of working days to reply'),
+
+  replyWithinWorkingDays: '1',
+
+  /** Still outstanding. Renders as an amber chip on the home page safety strip. */
   ageGuidance: TODO('confirmed age guidance'),
-  sessionDuration: TODO('confirmed event duration'),
-  // -------------------------------------------------------------------------
+
+  sessionDuration: '75 minutes',
+
+  /**
+   * Figures shown on the Events and Schools pages. Kept here rather than in
+   * the pages so every supplied fact lives in one file.
+   */
+  sessions: {
+    eventsGroupSize: '8 to 30',
+    spacePerHeadset: '2m x 2m per headset',
+    /** The taster workshop is a fixed format and stays 60 minutes. */
+    schoolsWorkshopLength: '60 minutes',
+    schoolsMaxGroup: '40 per session',
+    schoolsVenue: 'Any space',
+  },
 
   mission:
     'Help young people build confidence, fitness and discipline through safe, accessible VR.',
@@ -58,11 +95,15 @@ export const site = {
   legal: {
     lastUpdated: '11 November 2026',
 
-    /** Where the Supabase project is hosted, e.g. 'London (eu-west-2)'. */
-    dataRegion: TODO('Supabase hosting region'),
+    /** Where the Supabase project is hosted. Named in the privacy policy. */
+    dataRegion: 'London (eu-west-2)',
 
-    /** Insurer and cover, e.g. 'public liability insurance of £5 million'. */
-    insurance: TODO('public liability cover, or remove the clause'),
+    /**
+     * No cover held. The insurance clause is removed from the terms entirely
+     * rather than left as a promise that cannot be kept. Set a value here and
+     * the clause returns.
+     */
+    insurance: null as string | null,
 
     retention: {
       /** Enquiries that do not become bookings. */
@@ -74,10 +115,10 @@ export const site = {
     booking: {
       /** How long a written quote stays open. */
       quoteValidDays: 30,
-      depositPercent: TODO('deposit percentage'),
-      balanceDueDays: TODO('days before the event the balance is due'),
-      fullRefundNoticeDays: TODO('notice for a full refund of the deposit'),
-      partRefundNoticeDays: TODO('notice for a partial refund'),
+      depositPercent: 41,
+      balanceDueDays: 7,
+      fullRefundNoticeDays: 7,
+      partRefundNoticeDays: 3,
     },
   },
 
@@ -91,3 +132,14 @@ export const site = {
 } as const;
 
 export type SiteConfig = typeof site;
+
+/**
+ * "working day" or "working days" to match the number.
+ *
+ * Needed because the reply time is one day: every call site hard-coded the
+ * plural, which read as "1 working days" on the form, the book page, the
+ * terms and the customer's confirmation email.
+ */
+export function workingDaysUnit(value: string | number): string {
+  return String(value).trim() === '1' ? 'working day' : 'working days';
+}

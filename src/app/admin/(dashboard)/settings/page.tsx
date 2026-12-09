@@ -11,9 +11,14 @@ export const metadata = { title: 'Settings' };
 export default async function SettingsPage() {
   const staff = await requireStaff();
 
+  // Three states, not two: set, deliberately none, and still outstanding.
+  // A value of null was a decision, so it does not belong on the to-do list.
+  type Val = string | number | null;
   const outstanding: { label: string; value: string }[] = [];
-  const check = (label: string, value: string) => {
-    if (isTodo(value)) outstanding.push({ label, value });
+  const omitted: string[] = [];
+  const check = (label: string, value: Val) => {
+    if (typeof value === 'string' && isTodo(value)) outstanding.push({ label, value });
+    else if (value === null) omitted.push(label);
   };
 
   check('Contact email', site.email);
@@ -27,8 +32,9 @@ export default async function SettingsPage() {
   check('Session duration', site.sessionDuration);
 
   const legalOutstanding: { label: string; value: string }[] = [];
-  const checkLegal = (label: string, value: string) => {
-    if (isTodo(value)) legalOutstanding.push({ label, value });
+  const checkLegal = (label: string, value: Val) => {
+    if (typeof value === 'string' && isTodo(value)) legalOutstanding.push({ label, value });
+    else if (value === null) omitted.push(label);
   };
   checkLegal('Supabase hosting region (privacy policy, section 5)', site.legal.dataRegion);
   checkLegal('Public liability insurance (terms, section 12)', site.legal.insurance);
@@ -64,6 +70,21 @@ export default async function SettingsPage() {
           </ul>
         )}
       </section>
+
+      {omitted.length > 0 && (
+        <section className="mt-6 rounded-xl border border-line bg-surface p-6">
+          <h2 className="font-display text-lg">Deliberately not used</h2>
+          <p className="mt-1.5 text-sm text-muted">
+            These were answered as none, so the site leaves them out rather than showing a gap.
+            Set a value in <code className="rounded bg-base px-1.5 py-0.5 text-xs">src/config/site.ts</code> and it appears.
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {omitted.map((o) => (
+              <li key={o} className="rounded-full border border-line px-3 py-1 text-xs text-muted">{o}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-6 rounded-xl border border-line bg-surface p-6">
         <h2 className="font-display text-lg">Legal and commercial terms</h2>

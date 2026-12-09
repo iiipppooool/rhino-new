@@ -50,21 +50,25 @@ export function SiteFooter() {
                   {site.email}
                 </a>
               )}
-              <div>
-                {isTodo(site.phone) ? <Todo value={site.phone} /> : (
-                  <a href={`tel:${String(site.phone).replace(/\s/g, '')}`} className="text-muted hover:text-ink">{site.phone}</a>
-                )}
-              </div>
+              {site.phone && (
+                <div>
+                  <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="text-muted hover:text-ink">
+                    {site.phone}
+                  </a>
+                </div>
+              )}
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
-              {isTodo(site.social.instagram) ? <Todo value={site.social.instagram} /> : (
-                <a href={site.social.instagram} className="text-muted underline underline-offset-4 hover:text-ink" rel="me noopener">Instagram</a>
-              )}
-              {isTodo(site.social.tiktok) ? <Todo value={site.social.tiktok} /> : (
-                <a href={site.social.tiktok} className="text-muted underline underline-offset-4 hover:text-ink" rel="me noopener">TikTok</a>
-              )}
-            </div>
+            {(site.social.instagram || site.social.tiktok) && (
+              <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
+                {site.social.instagram && (
+                  <a href={site.social.instagram} className="text-muted underline underline-offset-4 hover:text-ink" rel="me noopener">Instagram</a>
+                )}
+                {site.social.tiktok && (
+                  <a href={site.social.tiktok} className="text-muted underline underline-offset-4 hover:text-ink" rel="me noopener">TikTok</a>
+                )}
+              </div>
+            )}
           </div>
 
           {columns.map((col) => (

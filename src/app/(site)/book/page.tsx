@@ -3,7 +3,7 @@ import { PageHero } from '@/components/marketing/page-hero';
 import { EnquiryForm } from '@/components/marketing/enquiry-form';
 import { Reveal } from '@/components/ui/motion';
 import { Todo } from '@/components/ui/placeholder';
-import { site, isTodo } from '@/config/site';
+import { site, isTodo, workingDaysUnit } from '@/config/site';
 import { turnstileSiteKey } from '@/lib/env';
 
 export const metadata: Metadata = {
@@ -44,7 +44,7 @@ export default function BookPage() {
                     {isTodo(site.replyWithinWorkingDays)
                       ? <Todo value={site.replyWithinWorkingDays} />
                       : site.replyWithinWorkingDays}{' '}
-                    working days with what we can do and what it costs.
+                    {workingDaysUnit(site.replyWithinWorkingDays)} with what we can do and what it costs.
                   </li>
                   <li className="flex gap-3">
                     <span className="font-display text-accent">3.</span>
@@ -62,11 +62,7 @@ export default function BookPage() {
                     <a href={`mailto:${site.email}`} className="text-blue-light underline underline-offset-4">{site.email}</a>
                   )}
                 </p>
-                {isTodo(site.phone) ? (
-                  <p className="mt-2 text-sm text-muted">Phone: <Todo value={site.phone} /></p>
-                ) : (
-                  <p className="mt-2 text-sm text-muted">{site.phone}</p>
-                )}
+                {site.phone && <p className="mt-2 text-sm text-muted">{site.phone}</p>}
               </div>
 
               <div className="rounded-xl border border-line p-6">

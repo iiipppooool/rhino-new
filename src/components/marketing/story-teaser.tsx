@@ -6,6 +6,7 @@ import { Todo } from '@/components/ui/placeholder';
 
 export function StoryTeaser() {
   const [a, b] = site.founders;
+  const named = Boolean(a.name && b.name);
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -18,10 +19,11 @@ export function StoryTeaser() {
           </h2>
           <div className="measure mt-6 space-y-4 text-muted">
             <p>
-              Two brothers, {isTodo(a.name) ? <Todo value={a.name} /> : a.name} and{' '}
-              {isTodo(b.name) ? <Todo value={b.name} /> : b.name}, set out to build a VR sports
-              company. The first idea was swim training: let young people practise strokes and get
-              water confident on dry land.
+              {named
+                ? <>Two brothers, {a.name} and {b.name}, set out to build a VR sports company.</>
+                : <>Two brothers set out to build a VR sports company.</>}{' '}
+              The first idea was swim training: let young people practise strokes and get water
+              confident on dry land.
             </p>
             <p>
               Swimming turned out to be very specialised and hard to deliver well in VR. So we

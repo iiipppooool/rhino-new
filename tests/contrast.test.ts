@@ -103,3 +103,5 @@ test('text-muted below 75% opacity fails, so it must not be reintroduced', () =>
   assert.ok(ratio(over(P.muted, P.base, 0.7), P.base) < AA);
   assert.ok(ratio(over(P.muted, P.base, 0.75), P.base) >= AA);
 });
+
+// --- copy helpers -----------------------------------------------------------

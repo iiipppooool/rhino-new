@@ -6,7 +6,7 @@ import { Photo } from '@/components/ui/photo';
 import { Wipe, Reveal } from '@/components/ui/motion';
 import { Button } from '@/components/ui/button';
 import { ProofPlaceholder, Todo } from '@/components/ui/placeholder';
-import { site, TODO } from '@/config/site';
+import { site } from '@/config/site';
 
 export const metadata: Metadata = {
   title: 'Schools, youth clubs and charities',
@@ -64,9 +64,9 @@ export default function SchoolsPage() {
 
       <Specs
         rows={[
-          { label: 'Standard length', value: '60 minutes' },
-          { label: 'Group size', value: TODO('confirm max group size per session') },
-          { label: 'Space needed', value: TODO('confirm hall size needed') },
+          { label: 'Standard length', value: site.sessions.schoolsWorkshopLength },
+          { label: 'Group size', value: site.sessions.schoolsMaxGroup },
+          { label: 'Space needed', value: site.sessions.schoolsVenue },
           { label: 'Age guidance', value: site.ageGuidance },
         ]}
       />
@@ -136,7 +136,7 @@ export default function SchoolsPage() {
       <Faq
         items={[
           { q: 'Do you charge schools the same as private events?', a: 'No two groups are the same, so we quote per session. Tell us your group size and budget on the form and we will be realistic with you.' },
-          { q: 'How many young people can take part in an hour?', a: <>That depends on how many headsets we bring. Give us your numbers on the form and we will tell you what is workable. Group size guidance: <Todo value={TODO('confirm max group size per session')} />.</> },
+          { q: 'How many young people can take part in an hour?', a: <>That depends on how many headsets we bring. Give us your numbers on the form and we will tell you what is workable. We can usually take {site.sessions.schoolsMaxGroup}.</> },
           { q: 'Can you run a longer programme rather than one session?', a: 'Yes. The 60 minute workshop is the standard taster. If you want something that runs over several weeks, say so on the form.' },
           { q: 'What about young people who do not want to put a headset on?', a: 'Nobody is made to. There is plenty to do watching, scoring and coaching from outside, and most join in once they have seen a few turns.' },
           { q: 'Do you work with charities on reduced rates?', a: 'Tell us about your organisation and your funding on the form. We would rather have the conversation than put a number on a page.' },

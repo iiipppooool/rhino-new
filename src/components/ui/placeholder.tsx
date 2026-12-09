@@ -1,10 +1,15 @@
-import { todoHint } from '@/config/site';
+import { isTodo, todoHint } from '@/config/site';
 
 /**
  * Renders an unsupplied fact so it is impossible to ship by accident.
  * Used wherever the brief left a [BRACKET] unfilled.
  */
 export function Todo({ value, className = '' }: { value: string; className?: string }) {
+  // Self-correcting: an unguarded call site would otherwise dress a real,
+  // supplied value up as an unfilled placeholder. One such call shipped on the
+  // Events page and was invisible until the value was filled in.
+  if (!isTodo(value)) return <>{value}</>;
+
   return (
     <span
       data-todo="true"

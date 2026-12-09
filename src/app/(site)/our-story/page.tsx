@@ -64,13 +64,13 @@ export default function StoryPage() {
                 <figure>
                   <Photo name="founderOne" ratio="aspect-[3/4]" className="rounded-xl" />
                   <figcaption className="mt-2.5 text-xs text-muted">
-                    {isTodo(a.name) ? <Todo value={a.name} /> : a.name}, {a.role}
+                    {a.name ? `${a.name}, ${a.role}` : a.role}
                   </figcaption>
                 </figure>
                 <figure className="mt-10">
                   <Photo name="founderTwo" ratio="aspect-[3/4]" className="rounded-xl" />
                   <figcaption className="mt-2.5 text-xs text-muted">
-                    {isTodo(b.name) ? <Todo value={b.name} /> : b.name}, {b.role}
+                    {b.name ? `${b.name}, ${b.role}` : b.role}
                   </figcaption>
                 </figure>
               </div>
