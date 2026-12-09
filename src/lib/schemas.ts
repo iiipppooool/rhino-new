@@ -79,6 +79,44 @@ export type EnquiryInput = z.input<typeof enquirySchema>;
 export type EnquiryParsed = z.output<typeof enquirySchema>;
 
 // ---------------------------------------------------------------------------
+// Post-session feedback
+// ---------------------------------------------------------------------------
+export const SESSION_TYPES = [
+  'Party or private event', 'Corporate or community event', 'School or youth session',
+  'Gym session', 'Swim familiarisation', 'Training', 'Something else',
+] as const;
+
+export const feedbackSchema = z.object({
+  name: trimmed(120).min(2, 'Tell us your name.'),
+  email: z.email('That email address does not look right.').max(254),
+  organisation: optionalText(160),
+  session_type: z.enum(SESSION_TYPES, { message: 'Which session was it?' }),
+  session_date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use the date picker.')
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
+  rating: z
+    .union([z.coerce.number().int().min(1).max(5), z.literal('').transform(() => undefined)])
+    .optional(),
+  went_well: trimmed(4000).min(3, 'Even one line helps.'),
+  could_improve: optionalText(4000),
+
+  // Two separate permissions on purpose. Agreeing to be quoted is not the
+  // same as agreeing to be named, and the second is personal data.
+  quote_permission: z.boolean().default(false),
+  name_permission: z.boolean().default(false),
+
+  vr_site_ref: z.string().max(0, 'Rejected.').optional(),
+  turnstileToken: z.string().optional(),
+}).refine((v) => v.quote_permission || !v.name_permission, {
+  message: 'Naming you only makes sense if we may quote you.',
+  path: ['name_permission'],
+});
+
+export type FeedbackParsed = z.output<typeof feedbackSchema>;
+
+// ---------------------------------------------------------------------------
 // Posts
 // ---------------------------------------------------------------------------
 export const slugSchema = z

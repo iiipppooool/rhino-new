@@ -1,6 +1,28 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion, type Variants } from 'motion/react';
+
+/**
+ * Guarantees content becomes visible even if the viewport observer never
+ * fires. Scroll reveals hide content until an IntersectionObserver says to
+ * show it, so anything that stops that callback leaves the page blank. That
+ * has now happened twice in this codebase, once on a page's main card.
+ *
+ * The animation is the enhancement; being readable is not negotiable.
+ */
+function useRevealed(margin: string) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(ref, { once: true, margin: margin as `${number}px` });
+  const [timedOut, setTimedOut] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setTimedOut(true), 1500);
+    return () => clearTimeout(t);
+  }, []);
+
+  return { ref, revealed: inView || timedOut };
+}
 
 /** Sections fade and rise in on scroll. Reduced motion gets a plain fade. */
 export function Reveal({
@@ -15,13 +37,16 @@ export function Reveal({
   as?: 'div' | 'section' | 'li' | 'article';
 }) {
   const reduce = useReducedMotion();
-  const Comp = motion[as];
+  const { ref, revealed } = useRevealed('-80px');
+  // `as` picks the real element at runtime; the cast only stops the four
+  // possible element types from colliding on the ref's type.
+  const Comp = motion[as] as typeof motion.div;
   return (
     <Comp
+      ref={ref}
       className={className}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 26 }}
-      whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
+      animate={revealed ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: reduce ? 0.3 : 0.65, delay: reduce ? 0 : delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
@@ -60,12 +85,13 @@ export function SplitHeadline({ text, className = '' }: { text: string; classNam
 /** Image cards reveal with a clip-path wipe. */
 export function Wipe({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
+  const { ref, revealed } = useRevealed('-60px');
   return (
     <motion.div
+      ref={ref}
       className={className}
       initial={reduce ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)' }}
-      whileInView={reduce ? { opacity: 1 } : { clipPath: 'inset(0 0 0% 0)' }}
-      viewport={{ once: true, margin: '-60px' }}
+      animate={revealed ? (reduce ? { opacity: 1 } : { clipPath: 'inset(0 0 0% 0)' }) : undefined}
       transition={{ duration: reduce ? 0.3 : 0.85, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
