@@ -5,7 +5,7 @@ import { CtaBand } from '@/components/marketing/cta-band';
 import { Photo } from '@/components/ui/photo';
 import { Wipe, Reveal } from '@/components/ui/motion';
 import { Button } from '@/components/ui/button';
-import { ProofPlaceholder, Todo } from '@/components/ui/placeholder';
+import { Todo } from '@/components/ui/placeholder';
 import { site } from '@/config/site';
 
 export const metadata: Metadata = {
@@ -96,9 +96,6 @@ export default function SchoolsPage() {
             <p>
               If you need documentation before booking, ask on the enquiry form and we will send what we hold.
             </p>
-          </div>
-          <div className="mt-6">
-            <ProofPlaceholder label="Add real compliance detail" className="max-w-xl" />
           </div>
         </Reveal>
       </section>

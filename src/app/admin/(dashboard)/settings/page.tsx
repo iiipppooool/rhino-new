@@ -116,6 +116,29 @@ export default async function SettingsPage() {
       </section>
 
       <section className="mt-6 rounded-xl border border-line bg-surface p-6">
+        <h2 className="font-display text-lg">Content still to write</h2>
+        <p className="mt-1.5 text-sm text-muted">
+          These were notes rendered on the public pages, which visitors could read. They live here
+          instead. Nothing on the live site is waiting on them.
+        </p>
+        <ul className="mt-4 space-y-2 text-sm">
+          <li className="border-t border-line pt-2">
+            <span className="font-medium text-ink">A named gym partner</span>
+            <span className="block text-muted">
+              For the gym licensing section on /boxing. Needs their permission before publishing.
+            </span>
+          </li>
+          <li className="border-t border-line pt-2">
+            <span className="font-medium text-ink">Safeguarding and compliance detail</span>
+            <span className="block text-muted">
+              For /schools. DBS status, your safeguarding policy and a risk assessment are what
+              schools ask for at booking.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section className="mt-6 rounded-xl border border-line bg-surface p-6">
         <h2 className="font-display text-lg">Photography</h2>
         <p className="mt-1.5 text-sm text-muted">
           See <code className="rounded bg-canvas px-1.5 py-0.5 text-xs">PHOTOS.md</code> for the full

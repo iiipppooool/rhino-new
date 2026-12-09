@@ -115,7 +115,13 @@ export function ScreenshotPlaceholder({
   );
 }
 
-/** Where social proof will go once there is real social proof. */
+/**
+ * An internal to-do, for ADMIN PAGES ONLY.
+ *
+ * These were on /boxing and /schools, where visitors read "Nothing goes here
+ * until it is real" on a live marketing page. A note to yourself is not
+ * content. Outstanding items belong in /admin/settings, which lists them.
+ */
 export function ProofPlaceholder({ label, className = '' }: { label: string; className?: string }) {
   return (
     <div

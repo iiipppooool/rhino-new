@@ -5,7 +5,6 @@ import { CtaBand } from '@/components/marketing/cta-band';
 import { Photo } from '@/components/ui/photo';
 import { Wipe, Reveal } from '@/components/ui/motion';
 import { Button } from '@/components/ui/button';
-import { ProofPlaceholder } from '@/components/ui/placeholder';
 
 export const metadata: Metadata = {
   title: 'VR boxing and fitness',
@@ -110,9 +109,6 @@ export default function BoxingPage() {
 
           <Wipe delay={0.1}>
             <Photo name="gym" ratio="aspect-[4/3]" className="rounded-xl" />
-            <div className="mt-4">
-              <ProofPlaceholder label="Add real gym partner" />
-            </div>
           </Wipe>
         </div>
       </section>
