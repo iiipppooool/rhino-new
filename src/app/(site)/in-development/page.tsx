@@ -4,6 +4,7 @@ import { PageHero } from '@/components/marketing/page-hero';
 import { CtaBand } from '@/components/marketing/cta-band';
 import { Testimonials } from '@/components/marketing/testimonials';
 import { Reveal, Wipe } from '@/components/ui/motion';
+import { Photo } from '@/components/ui/photo';
 import { Button } from '@/components/ui/button';
 
 export const metadata: Metadata = {
@@ -79,8 +80,19 @@ export default function InDevelopmentPage() {
         lead="Nothing on this page is bookable. It is here so you can see where VRhino is going, and tell us if it is useful before we build the wrong thing."
       />
 
+      <section className="mx-auto max-w-7xl px-5 pt-12 sm:px-8 sm:pt-16">
+        <Wipe>
+          <figure className="overflow-hidden rounded-2xl">
+            <Photo name="courtroom" ratio="aspect-[21/8]" sizes="100vw" className="rounded-2xl" />
+            <figcaption className="mt-3 text-xs text-muted">
+              Civic architecture, not one of our sessions. The VR courtroom does not exist yet.
+            </figcaption>
+          </figure>
+        </Wipe>
+      </section>
+
       {/* --- The courtroom ---------------------------------------------- */}
-      <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-20">
+      <section className="mx-auto max-w-7xl px-5 pt-12 sm:px-8 sm:pt-16">
         <Wipe>
           <article className="overflow-hidden rounded-2xl border border-line bg-surface">
             <div className="grid lg:grid-cols-[1.15fr_1fr]">

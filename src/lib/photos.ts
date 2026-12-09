@@ -89,6 +89,19 @@ export const photos = {
     temporary: true,
   },
 
+  courtroom: {
+    id: 'courtroom',
+    src: local('courtroom'),
+    source: 'https://images.unsplash.com/photo-1436450412740-6b988f486c6b',
+    alt: 'The portico and sculpted pediment of a neoclassical civic building, seen from below',
+    brief:
+      'Civic or court architecture. NOT a gavel: English and Welsh courts do not use them, and a '
+      + 'law or citizenship teacher will spot it. A real UK court exterior would be better.',
+    credit: null,
+    verified: true,
+    temporary: true,
+  },
+
   // --- No suitable photo found. These render as marked placeholders. -------
   schools: {
     id: 'schools',
