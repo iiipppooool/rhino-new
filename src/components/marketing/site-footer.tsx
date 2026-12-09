@@ -11,6 +11,7 @@ const columns = [
     links: [
       { href: '/events', label: 'Parties & events' },
       { href: '/boxing', label: 'VR boxing & fitness' },
+      { href: '/games', label: 'The games' },
       { href: '/schools', label: 'Schools & youth' },
       { href: '/boxing#gyms', label: 'For boxing gyms' },
       { href: '/schools#swim', label: 'Swim familiarisation' },

@@ -73,6 +73,48 @@ export function PhotoPlaceholder({
   );
 }
 
+/**
+ * A slot for a real in-headset screenshot.
+ *
+ * Styled as a capture frame rather than a photo frame, so it reads as "a
+ * screenshot goes here" instead of looking like a broken image. Every Quest
+ * can record and screenshot gameplay, so these are gettable in an afternoon.
+ * Nothing AI generated goes in them.
+ */
+export function ScreenshotPlaceholder({
+  brief,
+  className = '',
+}: {
+  brief: string;
+  className?: string;
+}) {
+  return (
+    <div
+      data-replace="true"
+      data-screenshot-missing="true"
+      role="img"
+      aria-label={`Screenshot coming soon: ${brief}`}
+      title={brief}
+      className={`relative aspect-video w-full overflow-hidden rounded-lg border border-line bg-canvas ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.09] [background-image:linear-gradient(var(--color-blue)_1px,transparent_1px),linear-gradient(90deg,var(--color-blue)_1px,transparent_1px)] [background-size:22px_22px]"
+      />
+      {/* Corner marks, like a capture frame. */}
+      <span aria-hidden="true" className="absolute left-3 top-3 h-3.5 w-3.5 border-l border-t border-muted/40" />
+      <span aria-hidden="true" className="absolute right-3 top-3 h-3.5 w-3.5 border-r border-t border-muted/40" />
+      <span aria-hidden="true" className="absolute bottom-3 left-3 h-3.5 w-3.5 border-b border-l border-muted/40" />
+      <span aria-hidden="true" className="absolute bottom-3 right-3 h-3.5 w-3.5 border-b border-r border-muted/40" />
+      <div className="absolute inset-0 flex items-center justify-center">
+        <span className="text-[0.65rem] font-medium uppercase tracking-[0.2em] text-muted/80">
+          Screenshot coming soon
+        </span>
+      </div>
+    </div>
+  );
+}
+
 /** Where social proof will go once there is real social proof. */
 export function ProofPlaceholder({ label, className = '' }: { label: string; className?: string }) {
   return (

@@ -10,6 +10,7 @@ const nav = [
   { href: '/events', label: 'Events' },
   { href: '/schools', label: 'Schools & youth' },
   { href: '/boxing', label: 'VR boxing' },
+  { href: '/games', label: 'Games' },
   { href: '/our-story', label: 'Our story' },
   { href: '/vlog', label: 'Vlog' },
   { href: '/blog', label: 'Journal' },
