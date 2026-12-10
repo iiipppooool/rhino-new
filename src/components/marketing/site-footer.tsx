@@ -4,6 +4,7 @@ import { Logo } from '@/components/ui/logo';
 import { Todo } from '@/components/ui/placeholder';
 import { photos } from '@/lib/photos';
 import { CookieSettingsLink } from '@/components/consent/cookie-banner';
+import { FooterRule } from '@/components/motion/route-transition';
 
 const columns = [
   {
@@ -36,6 +37,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-line bg-surface">
+      <FooterRule />
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
