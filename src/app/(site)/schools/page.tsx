@@ -7,6 +7,9 @@ import { Wipe, Reveal } from '@/components/ui/motion';
 import { Button } from '@/components/ui/button';
 import { Todo } from '@/components/ui/placeholder';
 import { site } from '@/config/site';
+import { SessionPlanner } from '@/components/infographics/session-planner';
+import { StickySteps } from '@/components/infographics/sticky-steps';
+import { TechLabel } from '@/components/infographics/play-space';
 
 export const metadata: Metadata = {
   title: 'Schools, youth clubs and charities',
@@ -47,19 +50,26 @@ export default function SchoolsPage() {
             This is the standard format. We will adapt it to your group size, ages and how long you have.
           </p>
         </Reveal>
-        <ol className="mt-12 space-y-px overflow-hidden rounded-xl border border-line">
-          {workshop.map((s, i) => (
-            <Reveal as="li" key={s.n} delay={i * 0.05}>
-              <div className="flex flex-col gap-2 bg-surface p-6 sm:flex-row sm:gap-8 sm:p-7">
-                <span className="w-12 shrink-0 font-display text-sm font-bold tracking-[0.2em] text-accent">{s.n}</span>
-                <div>
-                  <h3 className="font-display text-xl leading-snug">{s.t}</h3>
-                  <p className="measure mt-2 text-[0.95rem] leading-relaxed text-muted">{s.b}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="mt-12">
+          <StickySteps label="The workshop" steps={workshop.map((w) => ({ n: w.n, title: w.t, body: w.b }))} />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8">
+        <Reveal>
+          <TechLabel>Work out your session</TechLabel>
+          <h2 className="mt-4 font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.05]">
+            Will everyone actually get a go?
+          </h2>
+          <p className="measure mt-4 text-muted">
+            The question we get asked most, and the one that decides whether a session works. Move
+            the sliders to your group and see what the maths says. These are your numbers, not our
+            claims.
+          </p>
+        </Reveal>
+        <div className="mt-8">
+          <SessionPlanner />
+        </div>
       </section>
 
       <Specs

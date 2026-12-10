@@ -6,6 +6,7 @@ import { Photo } from '@/components/ui/photo';
 import { Wipe, Reveal } from '@/components/ui/motion';
 import { Button } from '@/components/ui/button';
 import { site } from '@/config/site';
+import { PlaySpaceDiagram, TechLabel } from '@/components/infographics/play-space';
 
 export const metadata: Metadata = {
   title: 'Parties, corporate and community events',
@@ -54,6 +55,34 @@ export default function EventsPage() {
       />
 
       <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <Reveal>
+            <TechLabel>What it takes up</TechLabel>
+            <h2 className="mt-4 font-display text-[clamp(1.8rem,4vw,2.8rem)] leading-[1.05]">
+              How much room we need
+            </h2>
+            <div className="measure mt-5 space-y-4 leading-relaxed text-muted">
+              <p>
+                Each headset gets a marked square of about two metres by two metres. The headset
+                draws that boundary on your floor, and nobody steps outside it while they are
+                playing.
+              </p>
+              <p>
+                Around that you want a strip for the people watching and waiting their turn, which
+                is where half the fun happens anyway. A standard hall takes six headsets
+                comfortably.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="rounded-xl border border-line bg-surface p-6 sm:p-8">
+              <PlaySpaceDiagram headsets={6} />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           {[
             { t: 'Birthdays and family events', b: 'Everyone takes a turn, nobody stands about. Works for mixed ages and for people who have never tried VR.' },

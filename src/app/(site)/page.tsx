@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Hero } from '@/components/marketing/hero';
 import { Marquee } from '@/components/marketing/marquee';
+import { SpecStrip } from '@/components/infographics/spec-strip';
 import { OfferCards } from '@/components/marketing/offer-cards';
 import { HowItWorks } from '@/components/marketing/how-it-works';
 import { StoryTeaser } from '@/components/marketing/story-teaser';
@@ -20,6 +21,7 @@ export default function HomePage() {
     <>
       <Hero />
       <Marquee />
+      <SpecStrip />
       <OfferCards />
       <HowItWorks />
       <StoryTeaser />
